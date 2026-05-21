@@ -3,22 +3,13 @@ import { FlowerDecoration } from "./components/FlowerDecoration";
 import { LetterView } from "./components/LetterView";
 import { MonthNavigator } from "./components/MonthNavigator";
 import { PolaroidCard } from "./components/PolaroidCard";
-import {
-  monthDocLinks,
-  monthEntries,
-  tenthMonthLetter,
-  TOTAL_MONTHS,
-} from "./data/months";
+import { monthDocLinks, tenthMonthLetter, TOTAL_MONTHS } from "./data/months";
 
 function App() {
   const [currentMonth, setCurrentMonth] = useState(TOTAL_MONTHS);
 
   const goPrevious = () => setCurrentMonth((m) => Math.max(1, m - 1));
   const goNext = () => setCurrentMonth((m) => Math.min(TOTAL_MONTHS, m + 1));
-
-  const previousMonths = monthEntries
-    .filter((entry) => entry.month < currentMonth)
-    .sort((a, b) => b.month - a.month);
 
   return (
     <div className="page">
